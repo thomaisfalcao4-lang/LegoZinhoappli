@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGO Building Game</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body { margin: 0; }
+        canvas { display: block; }
+        #colorPicker { position: absolute; top: 10px; left: 10px; }
+    </style>
+</head>
+<body>
+    <input type="color" id="colorPicker" value="#ff0000">
+    <script>
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // LEGO block geometry
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        const material = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+        const legoBlock = new THREE.Mesh(geometry, material);
+        scene.add(legoBlock);
+
+        camera.position.z = 5;
+
+        // Render loop
+        function animate() {
+            requestAnimationFrame(animate);
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Color picker
+        const colorPicker = document.getElementById('colorPicker');
+        colorPicker.addEventListener('input', (event) => {
+            legoBlock.material.color.set(event.target.value);
+        });
+
+        // Touch controls
+        window.addEventListener('touchmove', (event) => {
+            // Provide your touch control logic here
+        });
+
+        // Background music
+        const audio = new Audio('background-music.mp3');
+        audio.loop = true;
+        audio.play();
+
+        // Gallery system
+        const gallery = [];
+
+        // Function to save to localStorage
+        function saveToGallery(color) {
+            gallery.push(color);
+            localStorage.setItem('legoGallery', JSON.stringify(gallery));
+        }
+
+        // Example: Saving LEGO block color to gallery
+        colorPicker.addEventListener('change', () => {
+            saveToGallery(colorPicker.value);
+        });
+    </script>
+</body>
+</html>
